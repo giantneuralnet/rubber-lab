@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A live 2D sandbox for contact forces in a bed of rubber circles.">
+  <meta name="theme-color" content="#191523">
+  <title>Rubber Lab</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="planck.min.js" defer></script>
+  <script src="lab.js" defer></script>
+</head>
+<body>
+  <header class="controls">
+    <div class="toolbar" role="group" aria-label="Simulation tools">
+      <div class="modes">
+        <button type="button" data-tool="select" aria-pressed="true" title="Select and drag (1)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 3 14 10-7 1-3 7Z"/></svg><span>Select</span>
+        </button>
+        <button type="button" data-tool="weight" aria-pressed="false" title="Place a weight (2)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><span>Weight</span>
+        </button>
+        <button type="button" data-tool="rubber" aria-pressed="false" title="Place a rubber circle (3)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M8 10a4 4 0 0 1 4-2"/></svg><span>Rubber</span>
+        </button>
+      </div>
+      <button type="button" id="reset" title="Restore the starting pile and settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1.6 7M4 5v5h5"/></svg><span>Reset</span>
+      </button>
+    </div>
+    <div class="settings" role="group" aria-label="Physics settings">
+      <div class="setting">
+        <label for="friction">Rubber friction</label>
+        <input id="friction" type="range" min="0" max="8" step="0.1" value="2.1">
+        <output id="friction-value" for="friction">2.1</output>
+      </div>
+      <div class="setting">
+        <label for="gravity">Gravity <span>(m/s²)</span></label>
+        <input id="gravity" type="range" min="-20" max="20" step="0.1" value="9.8">
+        <output id="gravity-value" for="gravity">9.8</output>
+      </div>
+    </div>
+  </header>
+  <main id="arena" data-tool="select">
+    <canvas id="world" tabindex="0" aria-label="Rubber circle simulation" aria-description="Tap rubber to remove it. Drag rubber or weights to move them.">This simulation requires a browser with canvas support.</canvas>
+  </main>
+</body>
+</html>

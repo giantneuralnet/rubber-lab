@@ -1,0 +1,3 @@
+html { height: 100%; background: #100d19; }
+body { margin: 0; height: 100vh; height: 100dvh; overflow: hidden; }
+canvas { display: block; width: 100%; height: 100%; cursor: none; }
